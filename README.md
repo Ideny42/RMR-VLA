@@ -29,16 +29,47 @@ Only the maintained state and subgoal cross a cycle boundary, so the context len
 
 ## Benchmark Results (arXiv:2611.30145)
 
-All numbers below are the results reported in Tables 2, 3, and 6 of [arXiv:2611.30145](https://arxiv.org/abs/2611.30145), under the official protocols: 50 episodes per task on RoboMME and 40 on LIBERO-Mem, averaged over tasks and three evaluation runs.
+Tables 2 and 3 of [arXiv:2611.30145](https://arxiv.org/abs/2611.30145), restricted to methods that use no reasoning model outside the VLA backbone. RMR-VLA follows the official protocols: 50 episodes per task on RoboMME and 40 on LIBERO-Mem, averaged over tasks and three evaluation runs. Published baselines keep the task scores and overall average of their original report, under their own evaluation protocols. A dash marks an unreported score. The paper additionally compares against systems built on an external reasoning model.
 
-| Benchmark | RMR-VLA (supervised) | RMR-VLA + GRPO | Category averages (+ GRPO) |
-|---|---:|---:|---|
-| **RoboMME** (16 tasks) | 59.71% | **66.46%** | Counting 67.67% · Permanence 67.33% · Reference **79.83%** · Imitation 51.00% |
-| **LIBERO-Mem** (10 tasks) | 89.17% | **90.08%** | Motion 95.84% · Sequence 95.63% · Relation 63.75% · Occlusion 99.59% |
+### RoboMME success by task (%, ↑)
 
-66.46% is the best overall RoboMME result among the compared methods, 7.92 points above the best method without an external reasoning model and above the best system with one. 79.83% is the highest reported Reference average.
+| Method | BF | PX | SX | SC | VU | BU | VUS | BUS | PH | VR | VPB | VPO | MC | IP | PL | RS | Avg. ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| π<sub>0.5</sub> | 30.00 | 42.89 | 35.56 | 6.67 | 20.44 | 22.22 | 18.67 | 6.67 | 11.33 | 0.44 | 31.11 | 25.78 | 26.00 | 1.56 | 2.89 | 4.67 | 17.93 |
+| MemoryVLA ∗ | 10.00 | 17.33 | 1.33 | 0.00 | 16.00 | 8.00 | 4.67 | 4.67 | 7.33 | 0.00 | 13.33 | 4.00 | 14.00 | 0.00 | 12.00 | 1.33 | 7.12 |
+| SAM2Act+ ∗ | 40.00 | 76.00 | 25.33 | 0.00 | 27.33 | 32.00 | 18.00 | 26.67 | 17.33 | 5.33 | 24.67 | 20.00 | 29.33 | 0.00 | 0.00 | 0.00 | 21.37 |
+| FrameSamp+Modul | 39.56 | 87.33 | 92.00 | 42.00 | 32.67 | 25.11 | 24.44 | 18.22 | 22.89 | 30.44 | 60.00 | 32.00 | 77.78 | 7.56 | 53.56 | 66.67 | 44.51 |
+| D&R (256 tokens) | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 50.11 |
+| Dual-Stream Memory | 42.00 | 93.33 | 92.67 | 55.33 | 35.00 | 28.00 | 23.00 | 25.00 | 32.67 | 35.00 | 74.00 | 39.56 | 83.33 | 8.00 | 52.00 | 68.67 | 49.22 |
+| T²Mem | 60.67 | 91.33 | 90.67 | 70.00 | 88.00 | 59.33 | 29.33 | 20.00 | 50.67 | 38.67 | 35.33 | 30.00 | 80.67 | 36.00 | 50.00 | 78.67 | 56.83 |
+| LTM-π (DreamDojo) | 66.00 | 99.33 | 96.00 | 100.00 | 72.67 | 86.67 | 34.00 | 36.00 | 38.67 | 42.67 | 38.00 | 30.67 | 77.33 | 20.00 | 60.00 | 38.67 | 58.54 |
+| TacitVLA | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 48.1 |
+| RMR-VLA (supervised) | 66.67 | 100.00 | 82.00 | 12.67 | 78.67 | 81.33 | 31.33 | 38.00 | 63.33 | 54.00 | 86.67 | 87.33 | 82.67 | 8.67 | 34.67 | 47.33 | 59.71 |
+| **RMR-VLA + GRPO** | 73.33 | 99.33 | 92.00 | 6.00 | 94.67 | 93.33 | 30.67 | 50.67 | 69.33 | 72.67 | 86.67 | 90.67 | 90.67 | 5.33 | 56.67 | 51.33 | **66.46** |
 
-*Note: the released `model.safetensors` checkpoints are provided for community inference and evaluation. A single evaluation run of a released checkpoint will differ slightly from the averages above; this is expected and the paper's numbers remain the reference.*
+Counting is BinFill, PickXtimes, SwingXtimes, StopCube; Permanence is VideoUnmask, ButtonUnmask, VideoUnmaskSwap, ButtonUnmaskSwap; Reference is PickHighlight, VideoRepick, VideoPlaceButton, VideoPlaceOrder; Imitation is MoveCube, InsertPeg, PatternLock, RouteStick. ∗ marks evaluations run by the RoboMME authors.
+
+RMR-VLA + GRPO leads this group by 7.92 points and reaches the best overall result in Table 2 of the paper, which also covers systems with an external reasoning model. Its 79.83% Reference average is the highest reported there.
+
+### LIBERO-Mem success by task (%, ↑)
+
+| Method | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | T10 | Avg. ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| π<sub>0</sub> (reproduced by 2AM) † | 71.67 | 91.67 | 52.50 | 40.00 | 42.50 | 54.17 | 6.67 | 9.17 | 0.00 | 5.83 | 37.42 |
+| π<sub>0.5</sub> | 76.70 | 90.00 | 51.70 | 40.00 | 81.70 | 35.00 | 25.00 | 51.70 | 100.00 | 100.00 | 65.2 |
+| MemoryVLA | 98.30 | 88.30 | 15.00 | 20.00 | 3.30 | 0.00 | 33.30 | 53.30 | 91.70 | 91.70 | 49.5 |
+| GMP | 85.00 | 45.00 | 20.00 | 5.00 | 40.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 19.5 |
+| MemoryVAM (UNet) | 85.00 | 65.00 | 90.00 | 10.00 | 35.00 | 0.00 | 25.00 | 5.00 | 40.00 | 70.00 | 42.5 |
+| MemoryVAM (DiT) | 75.00 | 65.00 | 65.00 | 15.00 | 55.00 | 35.00 | 10.00 | 10.00 | 25.00 | 50.00 | 40.5 |
+| LTM-π (CD-LAM) | 95.00 | 75.00 | 90.00 | 70.00 | 70.00 | 45.00 | 80.00 | 20.00 | 100.00 | 100.00 | 74.5 |
+| LTM-π (DreamDojo) | 95.00 | 75.00 | 100.00 | 90.00 | 90.00 | 65.00 | 65.00 | 25.00 | 100.00 | 100.00 | 80.5 |
+| ActMem-VLA | 93.30 | 92.80 | 81.10 | 85.60 | 95.00 | 75.60 | 33.30 | 55.00 | 97.20 | 98.90 | 80.8 |
+| SmoLSTM | — | — | — | — | — | — | — | — | — | — | 77.5 |
+| STVLA | 95.00 | 0.00 | 90.00 | 0.00 | 70.00 | 40.00 | 5.00 | 5.00 | 25.00 | 80.00 | 41.0 |
+| RMR-VLA (supervised) | 95.83 | 95.00 | 100.00 | 85.83 | 95.83 | 95.00 | 72.50 | 51.67 | 100.00 | 100.00 | 89.17 |
+| **RMR-VLA + GRPO** | 99.17 | 92.50 | 99.17 | 87.50 | 98.33 | 97.50 | 64.17 | 63.33 | 99.17 | 100.00 | **90.08** |
+
+T1–T2 are object motion, T3–T6 sequence, T7–T8 relation, T9–T10 occlusion; task definitions are in Appendix C of the paper. Each method is listed at its best reported average, with task scores from the same report. † marks relaxed success, which accepts completing the full ordered goal before further repetition.
 
 ---
 
