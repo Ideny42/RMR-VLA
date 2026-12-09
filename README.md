@@ -1,15 +1,17 @@
 # RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.30145-b31b1b.svg)](https://arxiv.org/abs/2611.30145)
+[![Project Page](https://img.shields.io/badge/Project_Page-RMR--VLA-1d4ed8.svg)](https://ideny42.github.io/RMR-VLA-page/)
+[![Hugging Face RoboMME](https://img.shields.io/badge/Hugging_Face-RoboMME-ffd21e.svg)](https://huggingface.co/Ideny/RMR-VLA-RoboMME)
+[![Hugging Face LIBERO-Mem](https://img.shields.io/badge/Hugging_Face-LIBERO--Mem-ffd21e.svg)](https://huggingface.co/Ideny/RMR-VLA-LIBERO-Mem)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 Official **inference code, released checkpoints, and evaluation suite** (RoboMME & LIBERO-Mem) for:
 
 > **RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models**  
-> Yiheng Du\*, Jingqi Tian\*, Xu Jiang, Jiexuan Zhang, Shuyu Wang, Zecheng Tang, Jian Zhang  
-> [arXiv:2611.30145](https://arxiv.org/abs/2611.30145)
-
-*Note: This repository provides model inference and benchmark evaluation code only.*
+> Yiheng Du<sup>1,*</sup>, Jingqi Tian<sup>2,*</sup>, Xu Jiang<sup>1,*</sup>, Jiexuan Zhang<sup>1</sup>, Shuyu Wang<sup>1</sup>, Zecheng Tang<sup>1</sup>, Jian Zhang<sup>1</sup>  
+> <sup>1</sup>Peking University &nbsp;&nbsp; <sup>2</sup>Tsinghua University &nbsp;&nbsp; (<sup>*</sup>Equal contribution)  
+> [Paper (arXiv:2611.30145)](https://arxiv.org/abs/2611.30145) · [Project Page](https://ideny42.github.io/RMR-VLA-page/) · [RoboMME Checkpoint](https://huggingface.co/Ideny/RMR-VLA-RoboMME) · [LIBERO-Mem Checkpoint](https://huggingface.co/Ideny/RMR-VLA-LIBERO-Mem)
 
 ---
 
@@ -205,7 +207,7 @@ action_chunk = out["actions"]        # (20, 7) float32 OSC_POSE; execute first 1
        --out results/robomme_test
    ```
 
-`--max-steps` defaults to RoboMME's own limit of 10000 environment steps per episode. An episode that never succeeds runs to that limit, so a few unlucky rollouts dominate the wall-clock time of a full sweep; lower it only if you are willing to score those rollouts as timeouts.
+`--max-steps` defaults to RoboMME's official limit of 10000 environment steps per episode. Because unsuccessful episodes run until this horizon, they can dominate wall-clock time across a full sweep; lower `--max-steps` only if shorter timeout horizons are acceptable.
 
 ### Multi-GPU Sharded Evaluation
 
@@ -281,7 +283,7 @@ RMR-VLA/
     └── test_inference_cpu.py   # CPU unit tests
 ```
 
-The project page, including the interactive closed-loop rollout inspector, lives in a separate repository.
+Interactive closed-loop rollouts with synchronized reasoning traces are available on the [project page](https://ideny42.github.io/RMR-VLA-page/).
 
 ---
 

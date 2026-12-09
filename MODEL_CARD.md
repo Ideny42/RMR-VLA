@@ -11,9 +11,7 @@ tags:
 
 # RMR-VLA Checkpoints
 
-Official inference weights for **RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models** ([arXiv:2611.30145](https://arxiv.org/abs/2611.30145)).
-
-*Note: This release contains inference weights and evaluation instructions only.*
+Official inference weights for **RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models** ([arXiv:2611.30145](https://arxiv.org/abs/2611.30145) · [Project Page](https://ideny42.github.io/RMR-VLA-page/) · [Code](https://github.com/Ideny42/RMR-VLA)).
 
 ## Released Checkpoints
 
@@ -25,16 +23,14 @@ Each benchmark checkpoint is published as its own repository, with `model.safete
 | Benchmark | Parameters | Size | Paper result ([arXiv:2611.30145](https://arxiv.org/abs/2611.30145)) |
 |---|---:|---:|---:|
 | **RoboMME** (16 tasks) | 3.35B (`bfloat16`) | 6.71 GB | **66.46%** overall, **79.83%** on Reference |
-| **LIBERO-Mem** (10 tasks) | 3.35B (`bfloat16`) | 6.71 GB | **90.08%** overall, $\ge 97.50\%$ on 1×/3×/5×/7× bowl returns |
+| **LIBERO-Mem** (10 tasks) | 3.35B (`bfloat16`) | 6.71 GB | **90.08%** overall, ≥ 97.50% on 1×/3×/5×/7× bowl returns |
 
-The paper evaluates 50 episodes per task on RoboMME and 40 on LIBERO-Mem, averaged over tasks and three evaluation runs.
-
-*Note: a single evaluation run of a released checkpoint will differ slightly from the averages reported in the paper. This is expected; the paper's numbers remain the reference.*
+Following the official protocols, the paper evaluates 50 episodes per task on RoboMME and 40 on LIBERO-Mem, averaged over tasks and three evaluation seeds.
 
 ## Usage
 
-Install the inference package from the RMR-VLA repository, then pass either a local path to
-`model.safetensors` or this repository's ID, which downloads the checkpoint on first use
+Install the inference package from the [RMR-VLA](https://github.com/Ideny42/RMR-VLA) repository, then pass either a local path to
+`model.safetensors` or a Hugging Face repository ID, which downloads the checkpoint on first use
 (`pip install -e ".[policy,hub]"`):
 
 ```python
