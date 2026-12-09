@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rmr-vla"
+version = "0.1.0"
+description = "Inference code and RoboMME / LIBERO-Mem evaluation for RMR-VLA: Recurrent Memory Reasoning for Vision-Language-Action Models"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "msgpack>=1.0",
+    "numpy>=1.24",
+    "websockets>=12.0,<16.0; python_version < '3.11'",
+    "websockets>=12.0; python_version >= '3.11'",
+]
+
+[project.urls]
+Homepage = "https://ideny42.github.io/RMR-VLA-page/"
+Repository = "https://github.com/Ideny42/RMR-VLA"
+Paper = "https://arxiv.org/abs/2611.30145"
+
+[project.optional-dependencies]
+policy = [
+    "omegaconf>=2.3",
+    "safetensors>=0.4",
+    "sentencepiece>=0.2",
+]
+libero = ["h5py>=3.10"]
+hub = ["huggingface-hub>=0.23"]
+video = ["imageio>=2.34", "imageio-ffmpeg>=0.5"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+rmr-vla-serve = "rmr_vla.server:main"
+rmr-vla-eval-robomme = "rmr_vla.eval_robomme:main"
+rmr-vla-eval-libero-mem = "rmr_vla.eval_libero_mem:main"
+
+[tool.setuptools.packages.find]
+include = ["rmr_vla*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
